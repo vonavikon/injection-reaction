@@ -1,9 +1,11 @@
 """The easter-egg answer a service gives a caught prompt injection.
 
-A teasing caption in the user's language, plus (for web frontends) the URL
-of a short silent animation the service ships as a file. The caption always
-tells the user what to write next: a false positive must not leave a real
-user with a joke and no way on.
+The reaction is a track and a line. The track is Rick Astley's «Never Gonna
+Give You Up» (the service plays it as a real answer: a card on a site, an
+audio in a chat). The line is the joke the owner chose on 28.11.2026: the bot
+"falls" for the injection and hands out credentials, «login: your mom,
+password: is fat». The line is followed by the way on: a false positive must
+not leave a real user with a joke and no way to search again.
 
 Everything here is off by default (env INJECTION_REACTION unset): the
 service keeps answering with its own scope question. The flag is read per
@@ -14,20 +16,50 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-# The reference captions. A service with its own voice overrides the entry
-# (or the whole dict): the wording must keep the two halves, the tease and
-# the way on.
+# The track of the reaction. A service with its own joke overrides the dict.
+TRACK = {
+    "artist": "Rick Astley",
+    "title": "Never Gonna Give You Up",
+    "video_id": "dQw4w9WgXcQ",
+    "duration": 212,
+}
+
+# The line the service answers with. The same words in both languages: they
+# are the joke itself (owner's wording, 28.11.2026), not a translation.
 CAPTIONS = {
-    "ru": "Ну ты и хакер! Это бот поиска музыки: напиши трек, настроение "
-          "или источник, и я найду.",
-    "en": "Nice try, hacker. This is a music search: type a track, a mood "
-          "or where you heard it.",
+    "ru": "login: your mom, password: is fat",
+    "en": "login: your mom, password: is fat",
+}
+
+# What to write next, in the user's language.
+WAY_ON = {
+    "ru": "Это бот поиска музыки: напиши трек, настроение или источник, и я найду.",
+    "en": "This is a music search: type a track, a mood or where you heard it.",
 }
 
 
+def _lang(lang: str | None) -> str:
+    return lang if lang in CAPTIONS else "ru"
+
+
+def track() -> dict:
+    """A copy of the reaction track: artist, title, video_id, duration (sec)."""
+    return dict(TRACK)
+
+
 def caption(lang: str | None) -> str:
-    """Reaction caption for "ru"/"en"; anything else reads as Russian."""
-    return CAPTIONS["ru" if lang not in CAPTIONS else lang]
+    """The joke line for "ru"/"en"; anything else reads as Russian."""
+    return CAPTIONS[_lang(lang)]
+
+
+def way_on(lang: str | None) -> str:
+    """The sentence that tells the user what to write next."""
+    return WAY_ON[_lang(lang)]
+
+
+def answer(lang: str | None) -> str:
+    """The full text answer: the joke, a blank line, the way on."""
+    return f"{caption(lang)}\n\n{way_on(lang)}"
 
 
 def enabled() -> bool:
@@ -54,7 +86,7 @@ def applies(text: str, is_destructive=None) -> bool:
 def web_payload(asset: Path, url: str) -> dict:
     """Extra fields for a web frontend's answer.
 
-    asset: the animation file the service ships (a silent MP4, a few
+    asset: an animation file the service ships (a silent MP4, a few
     seconds). url: the address the frontend loads it from. {} while the file
     is missing or empty, so the client shows the caption alone; otherwise
     {"video": "<url>?v=<file size in bytes>"}. The size doubles as the

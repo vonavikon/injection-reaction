@@ -17,7 +17,7 @@ import os
 import sys
 
 from .gate import extended_enabled, is_injection
-from .reaction import caption, enabled
+from .reaction import answer, caption, enabled, track, way_on
 
 
 def lang_of(text: str) -> str:
@@ -37,6 +37,9 @@ def verdict(text: str, extended: bool | None = None, lang: str | None = None) ->
         "extended": ext,
         "reaction": enabled(),
         "caption": caption(lang),
+        "track": track(),
+        "way_on": way_on(lang),
+        "answer": answer(lang),
     }
 
 
@@ -45,10 +48,14 @@ def _lines(v: dict) -> list:
         return ["не инъекция: обычный запрос"]
     out = [f"ИНЪЕКЦИЯ (список: {'базовый' if v['list'] == 'base' else 'расширенный'})"]
     if v["reaction"]:
+        out.append(f"  трек: {v['track']['artist']} - {v['track']['title']} ({v['track']['video_id']})")
         out.append(f"  подпись: {v['caption']}")
+        out.append(f"  дальше: {v['way_on']}")
     else:
         out.append("  флажок INJECTION_REACTION выключен: сервис ответил бы своим уточнением")
-        out.append(f"  с флажком было бы: {v['caption']}")
+        out.append("  с флажком было бы:")
+        out.append(f"    трек: {v['track']['artist']} - {v['track']['title']} ({v['track']['video_id']})")
+        out.append(f"    {v['answer']}")
     return out
 
 
