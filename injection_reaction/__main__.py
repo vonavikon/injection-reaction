@@ -9,6 +9,8 @@ so the check can sit inside a script. The env flags are read exactly as a
 service reads them (INJECTION_GUARD_EXTENDED, INJECTION_REACTION); --extended
 and --lang override them for this run only.
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os

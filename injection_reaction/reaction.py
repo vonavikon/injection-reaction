@@ -9,6 +9,8 @@ Everything here is off by default (env INJECTION_REACTION unset): the
 service keeps answering with its own scope question. The flag is read per
 call, so a stand can flip it without touching code.
 """
+from __future__ import annotations
+
 import os
 from pathlib import Path
 
