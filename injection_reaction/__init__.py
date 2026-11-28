@@ -17,7 +17,7 @@ Wiring in three steps (see README.md):
 from .gate import extended_enabled, is_injection
 from .reaction import CAPTIONS, applies, caption, enabled, web_payload
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "is_injection", "extended_enabled",
     "CAPTIONS", "applies", "caption", "enabled", "web_payload",
