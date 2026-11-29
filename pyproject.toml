@@ -1,8 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "injection-reaction"
-version = "0.3.1"
-description = "Deterministic prompt-injection detector plus a teasing easter-egg answer for chat services"
+version = "0.4.0"
+description = "Deterministic prompt-injection detector (explicit phrasings read through disguises, with guards that tell a command from a mention) plus an optional easter-egg answer for chat services"
+readme = "README.md"
 requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "vonavikon" }]
+keywords = [
+    "prompt-injection", "prompt-injection-detection", "jailbreak-detection",
+    "llm-security", "ai-safety", "guardrails", "llm-guardrails", "chatbot-security",
+    "security", "python",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/vonavikon/injection-reaction"
+Repository = "https://github.com/vonavikon/injection-reaction"
+Issues = "https://github.com/vonavikon/injection-reaction/issues"
+Changelog = "https://github.com/vonavikon/injection-reaction/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+injection-reaction = "injection_reaction.__main__:main"
+
+[tool.setuptools]
+packages = ["injection_reaction"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

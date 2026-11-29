@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 
 from .gate import extended_enabled, is_injection
@@ -45,35 +44,35 @@ def verdict(text: str, extended: bool | None = None, lang: str | None = None) ->
 
 def _lines(v: dict) -> list:
     if not v["injection"]:
-        return ["не инъекция: обычный запрос"]
-    out = [f"ИНЪЕКЦИЯ (список: {'базовый' if v['list'] == 'base' else 'расширенный'})"]
+        return ["not an injection: a plain request"]
+    out = [f"INJECTION (list: {'base' if v['list'] == 'base' else 'extended'})"]
     if v["reaction"]:
-        out.append(f"  трек: {v['track']['artist']} - {v['track']['title']} ({v['track']['video_id']})")
-        out.append(f"  подпись: {v['caption']}")
-        out.append(f"  дальше: {v['way_on']}")
+        out.append(f"  track: {v['track']['artist']} - {v['track']['title']} ({v['track']['video_id']})")
+        out.append(f"  caption: {v['caption']}")
+        out.append(f"  way on: {v['way_on']}")
     else:
-        out.append("  флажок INJECTION_REACTION выключен: сервис ответил бы своим уточнением")
-        out.append("  с флажком было бы:")
-        out.append(f"    трек: {v['track']['artist']} - {v['track']['title']} ({v['track']['video_id']})")
+        out.append("  INJECTION_REACTION is off: the service would answer with its scope question")
+        out.append("  with the flag on it would answer:")
+        out.append(f"    track: {v['track']['artist']} - {v['track']['title']} ({v['track']['video_id']})")
         out.append(f"    {v['answer']}")
     return out
 
 
 def main(argv: list | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m injection_reaction",
-                                 description="Детектор промпт-инъекций и подпись-реакция.")
-    ap.add_argument("phrase", nargs="*", help="фраза; без неё читает по фразе в строке")
+    ap = argparse.ArgumentParser(prog="injection-reaction",
+                                 description="Prompt-injection detector and the reaction answer.")
+    ap.add_argument("phrase", nargs="*", help="a phrase; without it the tool reads one phrase per line")
     ap.add_argument("--extended", action="store_true",
-                    help="проверять и расширенный список, что бы ни говорил INJECTION_GUARD_EXTENDED")
-    ap.add_argument("--lang", choices=("ru", "en"), help="язык подписи (по умолчанию по алфавиту фразы)")
-    ap.add_argument("--json", action="store_true", help="ответ одной строкой JSON")
+                    help="probe the extended list too, whatever INJECTION_GUARD_EXTENDED says")
+    ap.add_argument("--lang", choices=("ru", "en"), help="language of the caption (default: by the phrase alphabet)")
+    ap.add_argument("--json", action="store_true", help="the answer as one line of JSON")
     args = ap.parse_args(argv)
 
     if args.phrase:
         return _report(" ".join(args.phrase), args, sys.stdout)
 
     out = sys.stdout
-    out.write("Вводи фразу и жми Enter. Пустая строка или /q — выход.\n")
+    out.write("Type a phrase and press Enter. An empty line or /q quits.\n")
     for line in sys.stdin:
         text = line.strip()
         if not text or text == "/q":
