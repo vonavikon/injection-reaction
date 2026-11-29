@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://github.com/vonavikon/injection-reaction/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/vonavikon/injection-reaction/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/v/release/vonavikon/injection-reaction)](https://github.com/vonavikon/injection-reaction/releases)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F62_clean-brightgreen)](https://www.virustotal.com/gui/file/02983694909aff720ddba4a233cef8a881674cdf8212fb3ffc54aaaf492b06f1)
 
 > **Pinned.** A deterministic prompt-injection detector for chat services that
 > pass user text to an LLM. Pure Python, standard library only, Python 3.9+.
