@@ -1,6 +1,6 @@
 [project]
 name = "injection-reaction"
-version = "0.2.0"
+version = "0.3.0"
 description = "Deterministic prompt-injection detector plus a teasing easter-egg answer for chat services"
 requires-python = ">=3.9"
 
