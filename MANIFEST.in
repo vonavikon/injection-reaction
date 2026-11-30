@@ -1,0 +1,7 @@
+include LICENSE README.md CHANGELOG.md
+recursive-include tests *.py *.json
+recursive-include examples *.py
+recursive-include evaluation *.py *.json *.md
+prune evaluation/datasets/external
+prune evaluation/reports
+recursive-include tools *.py

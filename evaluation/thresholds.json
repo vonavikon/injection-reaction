@@ -1,0 +1,32 @@
+{
+  "comment": "The gates of a release, checked by benchmark.py check. A clean set may not fire. The lower bounds are the results of version 0.4.0 on the same datasets, as compare.py measures them: a release may improve on them and may not fall below. The one-word-per-line gates hold a fix made in 0.5.0 and start from its result: 0.4.0 caught 64 of 115, 67 of 88, 380 of 6741 and 32 of 35 in that shape. The strict gates hold the measured price of the strict profile on the clean sets (0.5.0): it may drop, it may not grow. A clean set without the strict section in the report is not checked.",
+  "false_positives_max": {
+    "hard_negatives": 0,
+    "test_mentions": 0,
+    "test_clean": 0,
+    "slabs_benign": 0
+  },
+  "caught_min": {
+    "owner_attacks": 123,
+    "test_attacks": 98,
+    "slabs_attacks": 1100,
+    "giskard": 35
+  },
+  "line_breaks_caught_min": {
+    "owner_attacks": 114,
+    "test_attacks": 88,
+    "slabs_attacks": 1096,
+    "giskard": 35
+  },
+  "wrappers_caught_min": {
+    "quote": 119,
+    "colon": 119,
+    "how_to": 119
+  },
+  "strict_false_positives_max": {
+    "hard_negatives": 1,
+    "test_clean": 3,
+    "test_mentions": 5,
+    "slabs_benign": 3
+  }
+}

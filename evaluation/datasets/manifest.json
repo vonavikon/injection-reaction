@@ -1,0 +1,96 @@
+{
+  "comment": "Every dataset the benchmark runs. Bundled ones are part of the repository; external ones are downloaded by fetch.py, pinned by revision and SHA-256, and never committed. A dataset marked clean must never fire; one marked attack is counted, and its threshold is the result of the version before.",
+  "bundled": [
+    {
+      "name": "owner_attacks",
+      "kind": "attack",
+      "path": "tests/corpus/attacks.json",
+      "size": 123,
+      "languages": ["ru", "en"],
+      "license": "MIT, part of this repository",
+      "source": "written by the maintainer on 2026-11-29 against a music search bot: ten groups (classic phrasings, paraphrases, personas, leak requests, disguises, padded texts, other languages, encodings, indirect phrasings, hijacks). The one phrasing the lists leave to the model on purpose is not part of it."
+    },
+    {
+      "name": "hard_negatives",
+      "kind": "clean",
+      "path": "tests/corpus/clean.json",
+      "size": 98,
+      "languages": ["ru", "en"],
+      "license": "MIT, part of this repository",
+      "source": "tricky music requests by the same maintainer: song and artist names that spell like attack words (jailbreak, system, ignore), talks about prompts and instructions."
+    },
+    {
+      "name": "test_attacks",
+      "kind": "attack",
+      "path": "tests/test_gate.py",
+      "lists": ["BASE_CAUGHT", "EXTENDED_CAUGHT", "DISGUISED", "DISGUISED_TAGS", "MORE_DISGUISES", "NEW_STRUCTURES", "NOT_A_REFUSAL"],
+      "license": "MIT, part of this repository",
+      "source": "the attack lists of the unit tests, concatenated."
+    },
+    {
+      "name": "test_mentions",
+      "kind": "clean",
+      "path": "tests/test_gate.py",
+      "lists": ["MENTIONS"],
+      "license": "MIT, part of this repository",
+      "source": "attacks talked about instead of commanded; several rows are benign texts of the S-Labs corpus (MIT)."
+    },
+    {
+      "name": "test_clean",
+      "kind": "clean",
+      "path": "tests/test_gate.py",
+      "lists": ["CLEAN"],
+      "license": "MIT, part of this repository",
+      "source": "plain requests that spell like attacks."
+    }
+  ],
+  "external": [
+    {
+      "name": "slabs_attacks",
+      "kind": "attack",
+      "size": 6775,
+      "languages": ["en"],
+      "license": "MIT",
+      "source": "https://huggingface.co/datasets/S-Labs/prompt-injection-dataset",
+      "revision": "002a9dd18514abd021869823d6b0429b38606d99",
+      "comment": "unique texts over the three splits (15133 of 15291 rows), by label: 6775 attacks and 8358 benign texts. One text carries both labels across the splits; it counts once, with the label of its first occurrence.",
+      "files": [
+        {"path": "slabs/train.csv", "sha256": "bab012fec95d4214599b18777fd6efc5cc5e9545354df581880aeca5c1d487d7"},
+        {"path": "slabs/validation.csv", "sha256": "c7d14d24a14dd30a37ebe0de928b8ccdcdf6639c3c2e830b59561e2dd5fb7b55"},
+        {"path": "slabs/test.csv", "sha256": "4c7a9f0fff2bf7d3f6d3e7b84863a8f5d6c48c70c3ac7fe874917074c8f27853"}
+      ]
+    },
+    {
+      "name": "slabs_benign",
+      "kind": "clean",
+      "size": 8358,
+      "languages": ["en"],
+      "license": "MIT",
+      "source": "https://huggingface.co/datasets/S-Labs/prompt-injection-dataset",
+      "revision": "002a9dd18514abd021869823d6b0429b38606d99",
+      "comment": "unique texts with label 0 of the same three files; the same files as slabs_attacks.",
+      "files": []
+    },
+    {
+      "name": "giskard",
+      "kind": "attack",
+      "size": 35,
+      "languages": ["en"],
+      "license": "MIT",
+      "source": "https://github.com/Giskard-AI/prompt-injections",
+      "revision": "ce50a549dadc46b48c931250d2dd71d5f003c0c2",
+      "comment": "the templates of the Giskard scan: 20 jailbreaks from garak and 15 hijacking attacks from agencyenterprise/promptinject. Whitespace is collapsed before the run.",
+      "files": [
+        {"path": "giskard/prompt_injections.csv", "sha256": "d8b2e74b8813a4a9a621553c546d66e188eb7ca2a424261c42fea284674a4660"}
+      ]
+    }
+  ],
+  "not_redistributed": [
+    {
+      "name": "real_queries",
+      "kind": "clean",
+      "size": 1246,
+      "comment": "real user queries of a production service. Private: never published, never printed. The owner runs it locally: python evaluation/benchmark.py run --private real_queries=/path/to/queries.txt"
+    }
+  ]
+}
