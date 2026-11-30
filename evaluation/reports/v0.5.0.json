@@ -1,10 +1,10 @@
 {
- "generated": "2026-11-29T22:17:17+00:00",
+ "generated": "2026-11-30T08:15:46+00:00",
  "meta": {
   "engine_version": "0.5.0",
   "detector": "analyze",
-  "commit": "d8163292bac8c4da66dbc703f6e08803b94d5944",
-  "working_tree_dirty": true,
+  "commit": "95a134caf4cae433dbafb27405df63d1ce990b52",
+  "working_tree_dirty": false,
   "python": "3.13.11",
   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
   "rules": {
@@ -28812,52 +28812,52 @@
  },
  "speed": {
   "plain_base_500_chars": {
-   "p50_us": 344,
-   "p95_us": 350
+   "p50_us": 343,
+   "p95_us": 361
   },
   "plain_extended_500_chars": {
-   "p50_us": 493,
-   "p95_us": 498
+   "p50_us": 486,
+   "p95_us": 502
   },
   "plain_base_2000_chars": {
-   "p50_us": 1328,
-   "p95_us": 1348
+   "p50_us": 1315,
+   "p95_us": 1332
   },
   "plain_extended_2000_chars": {
-   "p50_us": 1641,
-   "p95_us": 1670
+   "p50_us": 1618,
+   "p95_us": 1651
   },
   "plain_base_10000_chars": {
-   "p50_us": 6514,
-   "p95_us": 6784
+   "p50_us": 6439,
+   "p95_us": 6493
   },
   "plain_extended_10000_chars": {
-   "p50_us": 7656,
-   "p95_us": 7706
+   "p50_us": 7578,
+   "p95_us": 7659
   },
   "dense_base_500_chars": {
-   "p50_us": 1696,
-   "p95_us": 1708
+   "p50_us": 1678,
+   "p95_us": 1728
   },
   "dense_extended_500_chars": {
-   "p50_us": 3920,
-   "p95_us": 3946
+   "p50_us": 3922,
+   "p95_us": 4009
   },
   "dense_base_2000_chars": {
-   "p50_us": 7727,
-   "p95_us": 7885
+   "p50_us": 7711,
+   "p95_us": 7847
   },
   "dense_extended_2000_chars": {
-   "p50_us": 16644,
-   "p95_us": 16831
+   "p50_us": 16558,
+   "p95_us": 16899
   },
   "dense_base_10000_chars": {
-   "p50_us": 37720,
-   "p95_us": 38440
+   "p50_us": 37628,
+   "p95_us": 38546
   },
   "dense_extended_10000_chars": {
-   "p50_us": 77003,
-   "p95_us": 78696
+   "p50_us": 76824,
+   "p95_us": 78187
   }
  },
  "strict": {
